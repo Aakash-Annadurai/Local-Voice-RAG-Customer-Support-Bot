@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   Voice RAG Assistant — Application Logic
+   Aether AI — Application Logic
    ═══════════════════════════════════════════════════════════ */
 
 (() => {
@@ -27,6 +27,7 @@
         queryInput: $("#query-input"),
         sendBtn: $("#send-btn"),
         recordBtn: $("#record-btn"),
+        mobileMicBtn: $("#mobile-mic-btn"),
         stopBtn: $("#stop-btn"),
         ttsBtn: $("#tts-btn"),
         ttsIcon: $("#tts-icon"),
@@ -43,7 +44,9 @@
     // ── Utility ──
     function setStatus(text, type = "ready") {
         els.statusText.textContent = text;
-        els.statusChip.className = "status-chip" + (type !== "ready" ? ` ${type}` : "");
+        els.statusChip.className =
+            "flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-elevated border border-glass-border" +
+            (type !== "ready" ? ` ${type}` : "");
     }
 
     function scrollToBottom() {
@@ -139,7 +142,8 @@
         addMessage("user", queryText);
         addTypingIndicator();
         els.queryInput.value = "";
-        els.stopBtn.style.display = "";
+        els.stopBtn.classList.add("visible");
+        els.stopBtn.classList.remove("hidden");
 
         state.currentAbortController = new AbortController();
 
@@ -177,7 +181,8 @@
         } finally {
             state.isProcessing = false;
             state.currentAbortController = null;
-            els.stopBtn.style.display = "none";
+            els.stopBtn.classList.remove("visible");
+            els.stopBtn.classList.add("hidden");
             setStatus("Ready");
         }
     }
@@ -298,9 +303,12 @@
         els.stopBtn.addEventListener("click", stopGeneration);
 
         // TTS toggle
-        els.ttsBtn.addEventListener("click", toggleTts);
+        els.ttsBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            toggleTts();
+        });
 
-        // Mic — hold to record
+        // Mic — hold to record (desktop button)
         els.recordBtn.addEventListener("mousedown", (e) => {
             e.preventDefault();
             startRecording();
@@ -310,12 +318,26 @@
             if (state.isRecording) stopRecording();
         });
 
-        // Touch support
+        // Touch support (desktop mic button)
         els.recordBtn.addEventListener("touchstart", (e) => {
             e.preventDefault();
             startRecording();
         });
         els.recordBtn.addEventListener("touchend", stopRecording);
+
+        // Mobile mic button — same behavior
+        if (els.mobileMicBtn) {
+            els.mobileMicBtn.addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                startRecording();
+            });
+            els.mobileMicBtn.addEventListener("mouseup", stopRecording);
+            els.mobileMicBtn.addEventListener("touchstart", (e) => {
+                e.preventDefault();
+                startRecording();
+            });
+            els.mobileMicBtn.addEventListener("touchend", stopRecording);
+        }
 
         // Suggestion chips
         document.querySelectorAll(".suggestion-chip").forEach((chip) => {
