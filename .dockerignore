@@ -1,0 +1,41 @@
+# Dockerfile patterns
+.dockerignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Model binaries (download via download_models.py)
+models/
+data/processed/
+data/raw_docs/
+
+# Index (regenerated via pipeline)
+index/
+
+# Eval outputs (regenerated via benchmarks)
+eval/
+
+# Runtime logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.agents/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Git
+.git/
+.gitignore

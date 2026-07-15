@@ -1,0 +1,16 @@
+services:
+  voice-rag:
+    build: .
+    container_name: local-voice-rag
+    ports:
+      - "5000:5000"
+    volumes:
+      # Mount local models, data, and index so they persist outside the container
+      - ./models:/app/models
+      - ./data:/app/data
+      - ./index:/app/index
+      - ./eval:/app/eval
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped

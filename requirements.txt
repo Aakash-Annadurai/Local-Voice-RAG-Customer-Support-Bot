@@ -1,0 +1,19 @@
+# Local Voice RAG Bot — Core Dependencies
+# All CPU-first; GPU acceleration auto-detected when available.
+
+llama-cpp-python          # Local LLM inference, GGUF format
+sentence-transformers     # Embedding model (all-MiniLM-L6-v2)
+hnswlib                   # Vector index (HNSW graph)
+faster-whisper            # ASR (CTranslate2-backed, int8 quantization)
+piper-tts                 # TTS (ONNX-based neural voice)
+pymupdf                   # PDF text extraction
+numpy
+scipy
+sounddevice               # Microphone / speaker I/O
+matplotlib                # Eval dashboard image export
+pyyaml                    # Configuration file parser
+huggingface-hub           # Model download helper
+pyttsx3                   # TTS fallback if Piper fails on Windows
+psutil                    # Memory measurement for benchmarks
+flask                     # Web server for The Private Scholar UI
+flask-cors                # CORS support for API endpoints

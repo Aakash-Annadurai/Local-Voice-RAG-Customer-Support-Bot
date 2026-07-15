@@ -1,0 +1,89 @@
+# =============================================================================
+# Local Voice RAG Bot — Configuration
+# =============================================================================
+# Hardware tier: cpu_8gb | cpu_16gb | gpu
+# This determines default model size selections below.
+hardware_tier: cpu_16gb
+
+# -----------------------------------------------------------------------------
+# Model Paths & Sizes
+# -----------------------------------------------------------------------------
+models:
+  llm:
+    # Qwen2.5-1.5B-Instruct, Q4_K_M quantization (~1 GB)
+    path: models/qwen2.5-1.5b-instruct-q4_k_m.gguf
+    repo_id: Qwen/Qwen2.5-1.5B-Instruct-GGUF
+    filename: qwen2.5-1.5b-instruct-q4_k_m.gguf
+    n_ctx: 2048
+    n_threads: auto        # auto = os.cpu_count()
+    n_gpu_layers: 99       # GTX 1650 (4GB) — 1.5B Q4_K_M (~1GB) fits easily
+    temperature: 0.1
+    max_tokens: 128
+    top_p: 0.9
+
+  embedder:
+    model_name: all-MiniLM-L6-v2    # 22M params, no quantization needed
+
+  asr:
+    model_size: base                 # tiny | base | small | medium
+    compute_type: int8               # int8 for CPU, float16 for GPU
+    language: en
+    beam_size: 5
+
+  tts:
+    # Piper voice model (ONNX)
+    model_path: models/en_US-lessac-medium.onnx
+    config_path: models/en_US-lessac-medium.onnx.json
+    use_piper: true                  # false = fall back to pyttsx3
+
+# -----------------------------------------------------------------------------
+# Document Ingestion
+# -----------------------------------------------------------------------------
+ingestion:
+  raw_docs_dir: data/raw_docs
+  processed_dir: data/processed
+  chunks_file: data/processed/chunks.jsonl
+  chunk_size_tokens: 400             # Target tokens per chunk (whitespace estimate)
+  chunk_overlap_tokens: 60           # ~15% overlap
+  supported_extensions:
+    - .pdf
+    - .txt
+    - .md
+    - .csv
+
+# -----------------------------------------------------------------------------
+# Embedding & Retrieval
+# -----------------------------------------------------------------------------
+embedding:
+  embeddings_file: data/processed/embeddings.npy
+  chunk_lookup_file: data/processed/chunk_lookup.json
+
+index:
+  path: index/hnsw.bin
+  space: cosine
+  M: 16
+  ef_construction: 200
+  ef_search: 50
+
+retrieval:
+  top_k: 5
+
+# -----------------------------------------------------------------------------
+# ASR / Voice
+# -----------------------------------------------------------------------------
+voice:
+  sample_rate: 16000
+  channels: 1
+  silence_threshold_rms: 0.01       # RMS energy below this = silence
+  silence_duration_s: 1.5           # Seconds of silence to trigger end-of-utterance
+  max_utterance_s: 30               # Max recording length
+
+# -----------------------------------------------------------------------------
+# Eval & Benchmarks
+# -----------------------------------------------------------------------------
+eval:
+  runs_dir: eval/runs
+  exports_dir: eval/exports
+  bench_num_runs: 10                # Latency benchmark repetitions
+  dashboard_dpi: 200
+

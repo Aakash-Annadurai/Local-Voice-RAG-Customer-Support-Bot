@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Voice RAG Assistant</title>
+    <meta name="description" content="Local, offline voice-powered document assistant." />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+<body>
+    <!-- ═══ Background Gradient Orbs ═══ -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="app-container">
+        <!-- ═══ Header ═══ -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-mark">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1; font-size: 22px; color: var(--accent);">smart_toy</span>
+                </div>
+                <div class="header-titles">
+                    <h1 class="app-title">Voice Assistant</h1>
+                    <p class="app-subtitle">Ask anything about your documents</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="status-chip" id="status-chip">
+                    <span class="status-dot"></span>
+                    <span class="status-text" id="status-text">Ready</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══ Chat Area ═══ -->
+        <main class="chat-area" id="chat-area">
+            <!-- Welcome message -->
+            <div class="welcome-card" id="welcome-card">
+                <div class="welcome-icon">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1; font-size: 48px;">headset_mic</span>
+                </div>
+                <h2 class="welcome-title">How can I help you today?</h2>
+                <p class="welcome-desc">Type a question or hold the mic button to speak. I'll search your documents and answer.</p>
+                <div class="welcome-chips">
+                    <button class="suggestion-chip" data-query="What are the main topics covered in the documents?">📚 Main topics</button>
+                    <button class="suggestion-chip" data-query="Give me a summary of the key points.">📝 Key points</button>
+                    <button class="suggestion-chip" data-query="What is the most important finding?">🔍 Key finding</button>
+                </div>
+            </div>
+
+            <!-- Messages container -->
+            <div id="conversation" class="conversation"></div>
+        </main>
+
+        <!-- ═══ Bottom Bar ═══ -->
+        <footer class="bottom-bar">
+            <!-- Latency strip -->
+            <div class="latency-strip" id="latency-strip">
+                <div class="lat-item">
+                    <span class="lat-label">RETRIEVE</span>
+                    <span class="lat-value" id="lat-retrieve">—</span>
+                </div>
+                <div class="lat-divider"></div>
+                <div class="lat-item">
+                    <span class="lat-label">GENERATE</span>
+                    <span class="lat-value" id="lat-generate">—</span>
+                </div>
+                <div class="lat-divider"></div>
+                <div class="lat-item">
+                    <span class="lat-label">TOTAL</span>
+                    <span class="lat-value" id="lat-total">—</span>
+                </div>
+            </div>
+
+            <!-- Input row -->
+            <div class="input-row">
+                <!-- Stop button -->
+                <button id="stop-btn" class="icon-btn stop-btn" title="Stop generation" style="display:none;">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">stop_circle</span>
+                </button>
+
+                <!-- Text input -->
+                <form id="query-form" class="input-form">
+                    <input id="query-input" type="text" placeholder="Ask something..." autocomplete="off" />
+                    <button type="submit" class="send-btn" id="send-btn" title="Send">
+                        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">send</span>
+                    </button>
+                </form>
+
+                <!-- Mic button -->
+                <button id="record-btn" class="mic-btn" title="Hold to speak">
+                    <span class="material-symbols-outlined mic-icon" style="font-variation-settings:'FILL' 1;">mic</span>
+                    <div class="mic-ring"></div>
+                </button>
+
+                <!-- TTS toggle -->
+                <button id="tts-btn" class="icon-btn tts-btn active" title="Toggle voice response">
+                    <span id="tts-icon" class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">volume_up</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p id="loading-text" class="loading-text">Processing…</p>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

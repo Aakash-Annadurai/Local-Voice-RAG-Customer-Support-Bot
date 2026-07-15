@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+venv/
+.venv/
+
+# Model binaries (download via download_models.py — ~1.2 GB)
+models/
+
+# Data (raw docs are user-specific, processed data is regenerated)
+data/raw_docs/
+data/processed/
+
+# Index (regenerated via src/index_build.py)
+index/
+
+# Eval outputs (regenerated via benchmarks)
+eval/runs/
+eval/exports/
+
+# Runtime logs
+server_crash.log
+*.log
+
+# IDE / Agents
+.vscode/
+.idea/
+.agents/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
